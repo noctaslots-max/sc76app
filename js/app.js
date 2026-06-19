@@ -303,10 +303,16 @@ function renderProductRating(productId) {
 
 // ── Carousel ─────────────────────────────────────────────
 function renderCarousel(p) {
-  const track = document.getElementById('carousel-track');
+  let track = document.getElementById('carousel-track');
   const dots  = document.getElementById('carousel-dots');
   if (!track || !dots) return;
-  track.innerHTML = dots.innerHTML = '';
+  
+  // Clone to remove previous event listeners and prevent massive performance leak
+  const newTrack = track.cloneNode(false);
+  track.parentNode.replaceChild(newTrack, track);
+  track = newTrack;
+  
+  dots.innerHTML = '';
 
   if (!p.images || !p.images.length) {
     track.innerHTML = `<div class="carousel-slide"><div class="carousel-empty">Galerie Confidentielle</div></div>`;
