@@ -148,6 +148,22 @@ app.use('/assets', express.static(path.join(ROOT_DIR, 'assets')));
 // Serve frontend
 app.use(express.static(ROOT_DIR));
 
+// API: Check channel membership
+app.get('/api/check-channel', async (req, res) => {
+  const userId = req.query.userId;
+  if (!userId) return res.status(400).json({ error: 'Missing userId' });
+
+  try {
+    const member = await bot.getChatMember('@sc76canal', userId);
+    const status = member.status;
+    const isMember = ['creator', 'administrator', 'member', 'restricted'].includes(status);
+    res.json({ isMember });
+  } catch (error) {
+    console.error("Erreur check-channel:", error.message);
+    res.json({ isMember: false, error: error.message });
+  }
+});
+
 // API: Submit review
 app.post('/api/reviews', async (req, res) => {
   const { productId, review } = req.body;

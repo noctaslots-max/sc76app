@@ -29,14 +29,22 @@ function applyLinks() {
   // Bottom sheet links
   const btnSignal   = document.getElementById('btn-signal');
   const btnTelegram = document.getElementById('btn-telegram');
+  const btnPotatos  = document.getElementById('btn-potatos');
+  const btnLuffa    = document.getElementById('btn-luffa');
   if (btnSignal)   btnSignal.href   = LINKS.signal   || '#';
   if (btnTelegram) btnTelegram.href = LINKS.telegram  || '#';
+  if (btnPotatos)  btnPotatos.href  = LINKS.potatos   || '#';
+  if (btnLuffa)    btnLuffa.href    = LINKS.luffa     || '#';
 
   // Hub inline links
-  const hubTg  = document.getElementById('hub-telegram-link');
-  const hubSig = document.getElementById('hub-signal-link');
-  if (hubTg)  hubTg.href  = LINKS.telegram || '#';
-  if (hubSig) hubSig.href = LINKS.signal   || '#';
+  const hubTg      = document.getElementById('hub-telegram-link');
+  const hubSig     = document.getElementById('hub-signal-link');
+  const hubPotatos = document.getElementById('hub-potatos-link');
+  const hubLuffa   = document.getElementById('hub-luffa-link');
+  if (hubTg)       hubTg.href      = LINKS.telegram  || '#';
+  if (hubSig)      hubSig.href     = LINKS.signal    || '#';
+  if (hubPotatos)  hubPotatos.href = LINKS.potatos   || '#';
+  if (hubLuffa)    hubLuffa.href   = LINKS.luffa     || '#';
 }
 
 // Catalogue & reviews
@@ -818,4 +826,66 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   show('view-home');
+
+  // ── Channel Gate ─────────────────────────────────────────
+  // Vérifie que l'utilisateur Telegram est membre de @sc76canal
+  const gate      = document.getElementById('channel-gate');
+  const gateCheck = document.getElementById('channel-gate-check');
+  const gateError = document.getElementById('channel-gate-error');
+
+  async function checkChannelMembership() {
+    // Seulement dans Telegram WebApp
+    if (!TG_USER.id || !tg) {
+      // Hors Telegram, pas de gate
+      if (gate) gate.style.display = 'none';
+      return;
+    }
+
+    try {
+      const apiBase = CONFIG.apiUrl || CONFIG.serverUrl || '';
+      const res = await fetch(`${apiBase}/api/check-channel?userId=${TG_USER.id}`);
+      const data = await res.json();
+
+      if (data.isMember) {
+        if (gate) gate.style.display = 'none';
+      } else {
+        if (gate) gate.style.display = 'flex';
+      }
+    } catch(e) {
+      console.log('Channel check failed, allowing access:', e);
+      // En cas d'erreur réseau, on laisse passer
+      if (gate) gate.style.display = 'none';
+    }
+  }
+
+  if (gateCheck) {
+    gateCheck.addEventListener('click', async () => {
+      gateCheck.disabled = true;
+      gateCheck.textContent = 'Vérification...';
+      if (gateError) gateError.textContent = '';
+
+      try {
+        const apiBase = CONFIG.apiUrl || CONFIG.serverUrl || '';
+        const res = await fetch(`${apiBase}/api/check-channel?userId=${TG_USER.id}`);
+        const data = await res.json();
+
+        if (data.isMember) {
+          if (gate) {
+            gate.classList.add('gate-unlocked');
+            setTimeout(() => { gate.style.display = 'none'; }, 600);
+          }
+          showToast('✅ Accès débloqué ! Bienvenue.');
+        } else {
+          if (gateError) gateError.textContent = '❌ Tu n\'as pas encore rejoint le canal. Clique sur le bouton ci-dessus pour rejoindre.';
+        }
+      } catch(e) {
+        if (gateError) gateError.textContent = '⚠️ Erreur de vérification. Réessaie.';
+      } finally {
+        gateCheck.disabled = false;
+        gateCheck.textContent = '✅ J\'ai rejoint, vérifier';
+      }
+    });
+  }
+
+  await checkChannelMembership();
 });

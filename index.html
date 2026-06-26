@@ -49,13 +49,13 @@
     <!-- Hub inline panels (will be controlled by footer buttons) -->
     <div id="hub-content" class="hub-content">
       <div class="hub-panel" id="hub-panel-links">
-        <a class="hub-link hub-link-tg" href="https://t.me/canalpotatos" target="_blank">
+        <a class="hub-link hub-link-tg" id="hub-potatos-link" href="https://t.me/canalpotatos" target="_blank">
           <span class="hub-link-icon" style="background:transparent; border:none;">
             <img src="assets/images/potato.jpg" alt="Potato Logo" style="width:100%;height:100%;border-radius:8px;object-fit:cover;" />
           </span>
           <span class="hub-link-text">Canal Potatos — Accès direct</span>
         </a>
-        <a class="hub-link hub-link-tg" href="https://t.me/canalluffa" target="_blank">
+        <a class="hub-link hub-link-tg" id="hub-luffa-link" href="https://t.me/canalluffa" target="_blank">
           <span class="hub-link-icon" style="background:transparent; border:none;">
             <img src="assets/images/luffa.webp" alt="Luffa Logo" style="width:100%;height:100%;border-radius:8px;object-fit:cover;" />
           </span>
@@ -294,7 +294,7 @@
   <div class="sheet-panel active" id="sheet-panel-links">
 
     <!-- Canal Potatos -->
-    <a class="order-btn glass-card tilt-element" href="https://t.me/canalpotatos" target="_blank">
+    <a class="order-btn glass-card tilt-element" id="btn-potatos" href="https://t.me/canalpotatos" target="_blank">
       <div class="glare"></div>
       <div class="order-btn-icon" style="background:transparent; border:none;">
         <img src="assets/images/potato.jpg" alt="Potato Logo" style="width:100%;height:100%;border-radius:10px;object-fit:cover;" />
@@ -307,7 +307,7 @@
     </a>
 
     <!-- Canal Luffa -->
-    <a class="order-btn glass-card tilt-element" href="https://t.me/canalluffa" target="_blank">
+    <a class="order-btn glass-card tilt-element" id="btn-luffa" href="https://t.me/canalluffa" target="_blank">
       <div class="glare"></div>
       <div class="order-btn-icon" style="background:transparent; border:none;">
         <img src="assets/images/luffa.webp" alt="Luffa Logo" style="width:100%;height:100%;border-radius:10px;object-fit:cover;" />
@@ -384,9 +384,31 @@
   <div class="lightbox-content" id="lightbox-content"></div>
 </div>
 
+<!-- Channel Gate Overlay -->
+<div class="channel-gate" id="channel-gate">
+  <div class="channel-gate-content glass-card">
+    <div class="channel-gate-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    </div>
+    <h2 class="channel-gate-title shine-effect">Accès Restreint</h2>
+    <p class="channel-gate-desc">Pour accéder à l'application, tu dois d'abord rejoindre notre canal officiel.</p>
+    <a class="channel-gate-btn" href="https://t.me/sc76canal" target="_blank">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;flex-shrink:0;"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z" fill="#29B6F6"/></svg>
+      Rejoindre @sc76canal
+    </a>
+    <button class="channel-gate-check" id="channel-gate-check">
+      ✅ J'ai rejoint, vérifier
+    </button>
+    <p class="channel-gate-error" id="channel-gate-error"></p>
+  </div>
+</div>
+
 <!-- Toast Notification -->
 <div class="toast" id="toast"></div>
 
-  <script src="js/app.js?v=3" defer></script>
+  <script src="js/app.js?v=4" defer></script>
 </body>
 </html>
